@@ -38,3 +38,25 @@ This report distinguishes the tester's earlier Chrome observation from new explo
 - Screenshot filename: `test-screenshots/...`
 
 If no further issues are observed, list the exploration actions actually performed and their actual results here instead of inventing defects.
+
+## AI-assisted findings to reproduce (not personal observations)
+
+### Candidate 02 — Meet the Team link points to a missing file
+
+- Page: `index.html` on `feature/faq-tests`; browser reproduction pending.
+- Steps: Open Home in a browser, then click Meet the Team.
+- Expected: Team page opens.
+- Actual source finding: The link targets `team.html`, but GitHub returned 404 Not Found for that path on this branch. Actual local browser behavior has not been observed; local files may differ.
+- Proposed severity: High if confirmed in the browser (navigation destination unavailable).
+- Screenshot: Pending personal reproduction; suggested filename `test-screenshots/bug-02-team-link.webp`.
+- Status: AI source audit finding; not counted as a personally observed bug.
+
+### Candidate 03 — Long unbroken search text may overflow the no-results box
+
+- Page: `faq.html`; browser reproduction pending.
+- Steps: Set viewport to 375px, enter a long unbroken string (for example 200 repeated letters), and inspect the no-results box and horizontal scrolling.
+- Expected: Message stays inside the viewport with no horizontal overflow.
+- Actual source finding: The no-results message includes the search term and its CSS rule does not specify word wrapping. A layout issue is possible, but neither overflow nor clipping was observed in a browser.
+- Proposed severity: Low or Medium depending on observed impact; not assigned until reproduction.
+- Screenshot: Pending personal reproduction; suggested filename `test-screenshots/bug-03-long-search.webp`.
+- Status: Hypothesis only, not counted as a confirmed bug.
