@@ -88,3 +88,29 @@ Also verify any links or buttons that appear in the tester's local version but a
 | Refresh during search | Enter a keyword, refresh; check that search clears and selected category persists | Pending |
 
 See BUGS.md for the previously reported Escape issue and the bug report format. Edge results, link results, exploration observations, and Test 10 focus evidence must be completed by the tester before final submission.
+
+## Additional AI-assisted source audit — 28 December 2026
+
+This audit supplements, but does not replace, the trainer's personal browser checks. It used the current branch's HTML, CSS and JavaScript; no Edge or live UI session was available. All links below were inspected in the sources and target files checked through GitHub, not clicked in a browser.
+
+| Link | Target in HTML | Source audit result |
+|---|---|---|
+| Home — Meet the Team | team.html | FAIL (repository target not found on this branch; confirm by clicking locally) |
+| FAQ — Campus Coding Club | index.html | PASS (target file exists; live navigation not verified) |
+| FAQ — Back to Home | index.html | PASS (target file exists; live navigation not verified) |
+
+Expected Tab sequence from source: Campus Coding Club → Search FAQs → Clear Search → Category → Expand all → What activities does the club offer? → What can I learn? → Who is the club for? → Is there a membership fee? → Back to Home. The stylesheet defines a focus-visible outline. This is a source-order check, not a record of the tester observing each outline.
+
+### Exploratory code-level checks
+
+| Scenario | AI-assisted result |
+|---|---|
+| 5000-character token and long paragraph search | PASS — mock DOM shows no results and disabled Expand all; visual layout not tested |
+| Special characters and markup-like text | PASS — no-results message receives literal text via textContent |
+| Clear Search after invalid query | PASS — mock focus restored and four questions shown |
+| Expand all then select Activities and Membership | PASS — two visible open questions and Collapse all label in each category |
+| Refresh with a typed search and saved category | PASS — simulated reload clears search, preserves Membership and restores two questions |
+| Invalid saved category | PASS — simulated reload falls back to All |
+| Layout at 375px and desktop widths | Pending — visual browser resizing is required |
+
+**6/6 additional code-level exploratory checks passed.** Actual Edge tests, link clicks, full keyboard focus verification and exploratory browser observations remain pending. See BUGS.md for the source-audit findings to reproduce.
