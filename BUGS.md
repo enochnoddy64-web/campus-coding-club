@@ -14,7 +14,8 @@ This report distinguishes the tester's earlier Chrome observation from new explo
 - Actual result: The tester reported Escape did not work and the search still displayed `learn`.
 - Severity: High (the required keyboard-clear action did not work in the reported session).
 - Screenshot: Earlier screenshot supplied in chat; intended repository filename `test-screenshots/bug-01-escape-not-clearing.png` (not yet saved in repository).
-- Status: Reported; requires a fresh manual reproduction on the current branch. Code-level checks of the current handler passed, so the cause is not confirmed.
+- Status: Not reproduced on the 28 December Chrome retest. The supplied screenshot shows only `a` after the requested Escape-and-type sequence. The earlier failure is retained as a historical report; the cause remains unconfirmed.
+- Retest evidence: [test-09-escape-retest.webp](test-screenshots/test-09-escape-retest.webp).
 
 ## Exploration log — awaiting personal observations
 

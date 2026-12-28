@@ -16,18 +16,25 @@
 | 6 | Selected All, searched club, and expanded all matching FAQs | All visible FAQs open; Collapse all button | Both matching FAQs were open, and the button read Collapse all | Pass | 3 matching FAQs expanded; Pass | Pending |
 | 7 | Closed one of the expanded FAQs | Button changes to Expand all | One question was open, one closed, and the button read Expand all | Pass | One Membership FAQ closed, button changed to Expand all; Pass | Pending |
 | 8 | Tested Activities category persistence on refresh | Activities remains selected; 2 questions | Activities selected with two questions shown; a still screenshot confirms the resulting state, not the refresh action itself | Pass | Activities retained after refresh; Pass | Pending |
-| 9 | Refreshed FAQ, focused search using Tab, typed learn, pressed Escape | Search empties and the next letter enters the same field | During the later Chrome session, the tester reported Escape did not work; learn remained in the field. Focus retention not confirmed. | Fail (reported; retest needed) | Current branch code-level checks pass; manual retest pending | Not required |
-| 10 | Keyboard-only Tab navigation and Enter activation | Every control has an outline; Enter expands then collapses the FAQs | Earlier screenshots show search focus and collapsed state; full Tab order, Enter activation and focused toggle screenshot remain unverified. | Pending | Expected keyboard operation; pending | Not required |
+| 9 | Keyboard-only retest: refresh, Tab to search, type learn, press Escape, type a | Search clears and the next letter enters the same field | The 28 Dec screenshot supplied after the requested sequence shows only a, with 4 questions shown. Earlier failure did not recur. | Pass (retest; screenshot supports final state) | Pass | Not required |
+| 10 | Tab navigation and Enter activation | Every control has an outline; Enter expands and collapses FAQs | 28 Dec screenshots show blue outline on Collapse all with answers expanded, then Expand all with answers collapsed. Full Tab order and screenshot of focused Expand all remain to be confirmed. | Partial — toggle passed; full keyboard check pending | Toggle passed; pending full Tab order and focused Expand all evidence | Not required |
 
 ## Summary
 
-- Pass: 8
-- Fail: 1 reported (Test 9, later Chrome session; retest pending)
-- Pending: 1 (Test 10); Test 9 also needs a retest.
+- Pass: 9 (Tests 1–9; Test 9 passed on retest)
+- Fail: 0 currently confirmed (earlier Test 9 failure did not recur on retest)
+- Pending: 1 (Test 10 — toggle passed; complete Tab order and focused Expand all screenshot pending).
 - Edge: 0/8 executed in the new session; 8 pending.
 - Console: no red FAQ errors visible in the supplied screenshots.
 
 ## Screenshots
+
+### 28 December retest evidence (original WebP screenshots)
+
+- [Test 9 — search contains only a](test-screenshots/test-09-escape-retest.webp)
+- [Test 10 — expanded state and visible Collapse all focus outline](test-screenshots/test-10-enter-expanded-focus.webp)
+- [Test 10 — collapsed state](test-screenshots/test-10-enter-collapsed.webp)
+
 
 - [Test 4 — no matches](test-screenshots/test-04-no-matches.png)
 - [Test 6 — expanded results](test-screenshots/test-06-expand-all.png)
@@ -38,7 +45,7 @@ The original user screenshots were converted from WebP to PNG without changing t
 
 ## Final checks before submission
 
-Confirm personally that Escape retains focus in the search box and that Tab gives all four controls a visible outline and Enter activates the toggle. Update the corresponding rows and summary only after those checks pass. Capture the focused toggle if possible and add it to the screenshot folder. Commit and push from your own GitHub account.
+The Escape retest and toggle states have been supplied. Confirm the complete Tab order personally, noting every outlined control in sequence, and capture the blue outline on Expand all. Complete the pending Edge, link and exploratory checks before final submission.
 
 ## Regression predictions
 
