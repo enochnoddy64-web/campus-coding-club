@@ -205,3 +205,8 @@ footer {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* Bug 03: wrap long unbroken search queries inside the no-results box. */
+#noResults {
+    overflow-wrap: anywhere;
+}
