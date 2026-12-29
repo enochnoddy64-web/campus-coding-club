@@ -1,8 +1,8 @@
-﻿# Bug reports â€” Campus Coding Club
+# Bug reports — Campus Coding Club
 
-This report distinguishes the tester's earlier Chrome observation from partially evidenced exploratory checks and pending scenarios. Do not count an untested scenario as a bug or a pass.
+This report distinguishes the tester's earlier Chrome observation from screenshot-confirmed defects and pending scenarios. The 29 December update was assembled with AI assistance from the tester's screenshots and existing repository documentation. Do not count an untested scenario as a bug or a pass.
 
-## Bug 01 â€” Escape does not clear FAQ search (reported)
+## Bug 01 — Escape does not clear FAQ search (reported)
 
 - Page and browser: `faq.html`, Google Chrome on the tester's Windows laptop
 - Steps to reproduce (as reported during Test 9):
@@ -17,13 +17,13 @@ This report distinguishes the tester's earlier Chrome observation from partially
 - Status: Not reproduced on the 28 December Chrome retest. The supplied screenshot shows only `a` after the requested Escape-and-type sequence. The earlier failure is retained as a historical report; the cause remains unconfirmed.
 - Retest evidence: [test-09-escape-retest.webp](test-screenshots/test-09-escape-retest.webp).
 
-## Exploration log â€” 29 December evidence and outstanding checks
+## Exploration log — 29 December evidence and outstanding checks
 
-- Long search input: Pending
-- Special characters: Pending
-- 375px to desktop resize: Pending
-- Expand all then change category: Partial â€” Edge screenshots show two expanded Membership FAQs and three expanded All-category FAQs with `club` search active and Collapse all shown. The exact All â†’ Activities â†’ Membership sequence is not confirmed.
-- Refresh with search entered: Partial â€” Edge Test 8 supports the final Activities selection and empty field, but a refresh from a nonempty search still needs confirmation.
+- Long search input: Desktop paragraph wraps normally; long unbroken token overflows at 375px (confirmed Bug 03).
+- Special characters: Characters displayed literally and no matches shown; Expand all disabled.
+- Responsive layout: default 375px layout visible; long token overflow confirmed; clearing the search restores four questions and normal layout. Exact resize back to desktop not confirmed.
+- Expand all then change category: Partial — Edge screenshots show two expanded Membership FAQs and three expanded All-category FAQs with `club` search active and Collapse all shown. The exact All → Activities → Membership sequence is not confirmed.
+- Refresh with search entered: Partial — Edge Test 8 supports the final Activities selection and empty field, but a refresh from a nonempty search still needs confirmation.
 - Full 30-minute exploration session: Not verified.
 
 ## New bug report template
@@ -40,7 +40,7 @@ This report distinguishes the tester's earlier Chrome observation from partially
 
 If no further issues are observed, list the exploration actions actually performed and their actual results here instead of inventing defects.
 
- ## Bug 02 â€” Broken Meet the Team link
+## Bug 02 — Meet the Team link is broken
 
 - Page: index.html
 - Browser: Google Chrome
@@ -48,20 +48,27 @@ If no further issues are observed, list the exploration actions actually perform
 - Expected result: The Team page should open.
 - Actual result: I saw the error message "Cannot GET /team.html".
 - Severity: High
+- Before: [bug-02-before.webp](test-screenshots/bug-02-before.webp).
+- After: [bug-02-after.webp](test-screenshots/bug-02-after.webp).
+- Retest: The fresh checkout opened `team.html` in Chrome using the file URL after the missing file was added. The Team page and both member cards were displayed.
 - Status: Fixed in commit a6b6b56, retested on 29 December 2026.
 
-## AI-assisted findings to reproduce
-### Candidate 03 â€” Long unbroken search text may overflow the no-results box
+## Bug 03 — Long search text overflows the no-results box
 
-- Page: `faq.html`; browser reproduction pending.
-- Steps: Set viewport to 375px, enter a long unbroken string (for example 200 repeated letters), and inspect the no-results box and horizontal scrolling.
-- Expected: Message stays inside the viewport with no horizontal overflow.
-- Actual source finding: The no-results message includes the search term and its CSS rule does not specify word wrapping. A layout issue is possible, but neither overflow nor clipping was observed in a browser.
-- Proposed severity: Low or Medium depending on observed impact; not assigned until reproduction.
-- Screenshot: Pending personal reproduction; suggested filename `test-screenshots/bug-03-long-search.webp`.
-- Status: Hypothesis only, not counted as a confirmed bug.
+- Page and browser: `faq.html`, Google Chrome, Windows, responsive viewport 375px (29 December 2026).
+- Steps to reproduce:
+  1. Open the FAQ page and select All.
+  2. Set the responsive viewport width to 375px.
+  3. Enter a long unbroken string, for example 200 repeated lowercase a characters.
+- Expected result: The no-results message wraps inside its box and remains readable, with no horizontal overflow.
+- Actual result: The supplied screenshot shows the red no-results message extending past its box and being cut off at the right edge of the mobile viewport. Expand all is disabled as expected.
+- Severity: Medium (mobile readability/layout is affected; clearing search restores the page).
+- Screenshot: [bug-03-long-search.webp](test-screenshots/bug-03-long-search.webp).
+- Recovery evidence: [explore-375px-cleared.webp](test-screenshots/explore-375px-cleared.webp).
+- Status: Confirmed from the tester's screenshot; not fixed.
+- Suggested technical fix (not applied): add `overflow-wrap: anywhere;` to the `#noResults` CSS rule and retest long text at mobile and desktop widths.
 
-## Bug 04 â€” Home page appears unstyled
+## Bug 04 — Home page appears unstyled
 
 - Page and browser: `index.html`, Google Chrome on the tester's Windows laptop (29 December 2026).
 - Steps to reproduce:

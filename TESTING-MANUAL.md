@@ -17,7 +17,7 @@
 | 7 | Closed one of the expanded FAQs | Button changes to Expand all | One question was open, one closed, and the button read Expand all | Pass | One Membership FAQ closed, button changed to Expand all; Pass | Pass |
 | 8 | Tested Activities category persistence on refresh | Activities remains selected; 2 questions | Activities selected with two questions shown; a still screenshot confirms the resulting state, not the refresh action itself | Pass | Activities retained after refresh; Pass | Pass |
 | 9 | Keyboard-only retest: refresh, Tab to search, type learn, press Escape, type a | Search clears and the next letter enters the same field | The 28 Dec screenshot supplied after the requested sequence shows only a, with 4 questions shown. Earlier failure did not recur. | Pass (retest; screenshot supports final state) | Pass | Not required |
-| 10 | Tab navigation and Enter activation | Every control has an outline; Enter expands and collapses FAQs | 28 Dec Chrome screenshots show blue outline on Collapse all with answers expanded, then Expand all with answers collapsed. On 29 Dec, Edge screenshots also show blue outlines on Search FAQs and Clear Search, and expanded/collapsed states for all four FAQs. Full keyboard order and focused Expand all evidence remain unverified. | Partial — toggle passed; full keyboard check pending | Toggle passed; pending full Tab order and focused Expand all evidence | Not required |
+| 10 | Tab navigation and Enter activation | Every control has an outline; Enter expands and collapses FAQs | 28 Dec Chrome screenshots show blue outline on Collapse all with answers expanded, then Expand all with answers collapsed. On 29 Dec, Edge screenshots also show a blue outline on Search FAQs and expanded/collapsed states for all four FAQs. The previously linked Clear Search file shows the testing chat and is not accepted as direct browser evidence. 29 Dec Chrome screenshots additionally show Collapse all focused, four collapsed FAQs, and Back to Home focused. Full keyboard order and focused Expand all evidence remain unverified. | Partial — toggle passed; full keyboard check pending | Toggle passed; pending full Tab order and focused Expand all evidence | Not required |
 
 ## Summary
 
@@ -46,15 +46,23 @@ The original user screenshots were converted from WebP to PNG without changing t
 ### 29 December additional Edge evidence
 
 - [Search FAQs — visible blue focus outline](test-screenshots/test-10-edge-search-focus.webp)
-- [Clear Search — visible blue focus outline](test-screenshots/test-10-edge-clear-focus.webp)
+- Clear Search focus: the previously linked file shows the testing chat rather than a full browser capture; excluded as direct evidence. A replacement browser screenshot is needed if this focus state is required.
 - [All four FAQs expanded](test-screenshots/test-10-edge-expanded.webp)
 - [All four FAQs collapsed](test-screenshots/test-10-edge-collapsed.webp)
 
 These screenshots confirm individual focus states and toggle outcomes, but do not establish the complete Tab order or whether every toggle was activated with Enter.
 
+### 29 December additional Chrome evidence
+
+- [Collapse all focused, answers expanded](test-screenshots/test-10-chrome-collapse-focus.webp)
+- [All four answers collapsed](test-screenshots/test-10-chrome-collapsed.webp)
+- [Back to Home focus outline](test-screenshots/test-10-chrome-home-focus.webp)
+
+The screenshots show these states; they do not prove the full Tab/Enter input sequence. The header link has a white focus outline by design, while other controls use blue.
+
 ## Final checks before submission
 
-The Escape retest and toggle states have been supplied. Confirm the complete Tab order personally, noting every outlined control in sequence, and capture the blue outline on Expand all. Complete exploratory checks before final submission. Edge Tests 1–8 have passed. The local navigation checks passed.
+The Escape retest and toggle states have been supplied. The 29 December exploration evidence confirms Bug 03 (mobile overflow). Remaining personal checks: complete Tab order (including focus on Expand all), the exact category-switch sequence, refresh from a nonempty search, and resizing back to desktop. Edge Tests 1–8 passed as previously recorded.
 
 ## Regression predictions
 
@@ -80,26 +88,26 @@ Manual navigation on the tester's local Chrome server was performed with screens
 
 | Page | Link text | Expected destination | What actually happened |
 |---|---|---|---|
-| index.html | Meet the Team | team.html | PASS — Team page opened |
+| index.html | Meet the Team | team.html | FAIL on clean checkout before fix; PASS after commit `a6b6b56` (Chrome file URL) |
 | faq.html | Campus Coding Club | index.html | PASS — Home page opened |
 | faq.html | Back to Home | index.html | PASS — Home page opened |
 | team.html | Back to Home | index.html | PASS — Home page opened |
 
-All four observed navigation checks passed locally. Local `team.html` is present, although the GitHub branch still returns Not Found for that path. Home appeared unstyled on arrival. See BUGS.md.
+The four original local link checks passed, but the fresh repository initially lacked `team.html`. The tester reproduced `Cannot GET /team.html`, added the missing file in commit `a6b6b56`, and successfully opened the Team page from the fresh checkout in Chrome on 29 December (file URL). Home still appeared unstyled. See BUGS.md.
 
-Evidence: [Team page](test-screenshots/link-home-team.webp) and [FAQ Back to Home result](test-screenshots/link-faq-back-home.webp).
+Evidence: [Team page](test-screenshots/link-home-team.webp), [FAQ Back to Home result](test-screenshots/link-faq-back-home.webp), [Bug 02 before](test-screenshots/bug-02-before.webp), and [Bug 02 after](test-screenshots/bug-02-after.webp).
 
 ## Part 2 — Exploration (30 minutes)
 
 | Scenario | What to try | Actual observation |
 |---|---|---|
-| Long search | Paste a long paragraph, including a long unbroken word | Pending |
-| Special characters | Search for \x3c \x3e & " ' | Pending |
-| Responsive layout | Resize from 375px to full width; check for horizontal overflow or clipped controls | Pending |
+| Long search | Paste a long paragraph, including a long unbroken word | PASS for the desktop paragraph: no-results text wraps and Expand all is disabled ([evidence](test-screenshots/explore-long-paragraph.webp)). FAIL for a long unbroken token at 375px: the text extends beyond the no-results box and is clipped by the viewport ([Bug 03 evidence](test-screenshots/bug-03-long-search.webp)). |
+| Special characters | Search for `< > & " '` | PASS for this input — characters displayed literally, no matches, Expand all disabled ([evidence](test-screenshots/explore-special-characters.webp)). |
+| Responsive layout | Resize from 375px to full width; check for horizontal overflow or clipped controls | Default 375px layout displayed four questions ([evidence](test-screenshots/explore-375px.webp)); long unbroken input overflowed (Bug 03); Clear Search restored four questions and normal layout ([evidence](test-screenshots/explore-375px-cleared.webp)). Desktop appearance shown separately; exact resize back to desktop not independently verified. |
 | Expand and change category | Expand all, switch from All to Activities and Membership, inspect open items and toggle label | Partial — 29 Dec Edge screenshots show Membership with two expanded FAQs, then `club` with Membership (two open FAQs) and All (three open FAQs), with Collapse all displayed. The exact All → Activities → Membership sequence remains pending. |
 | Refresh during search | Enter a keyword, refresh; check that search clears and selected category persists | Partial — Edge Test 8 supports Activities persistence and an empty search in the resulting state; refresh with a nonempty query has not been independently confirmed. |
 
-See BUGS.md for the previously reported Escape issue and the bug report format. Remaining exploration scenarios and the full Test 10 keyboard sequence must be completed by the tester before final submission. The 30-minute exploration duration is not verified.
+See BUGS.md for the previously reported Escape issue, fixed Bug 02, confirmed Bug 03 and open Bug 04. The latest screenshots document actual browser states. The exact category switching and refresh steps, complete Tab order and return to desktop remain unverified. The 30-minute exploration duration is not verified.
 
 ## Additional AI-assisted source audit — 28 December 2026
 
@@ -125,7 +133,18 @@ Expected Tab sequence from source: Campus Coding Club → Search FAQs → Clear 
 | Invalid saved category | PASS — simulated reload falls back to All |
 | Layout at 375px and desktop widths | Pending — visual browser resizing is required |
 
-**6/6 additional code-level exploratory checks passed.** The 29 December manual navigation results above supersede local link-click uncertainty. Full keyboard focus verification and exploratory browser observations remain pending. See BUGS.md for the source-audit findings to reproduce.
+**6/6 additional code-level exploratory checks passed.** The 29 December clean-checkout retest above supersedes the historical missing-target finding. New browser evidence confirms overflow for an unbroken token; the source-level mock tests did not check visual overflow. Full keyboard focus verification and the specific remaining exploratory steps are still pending. See BUGS.md for the source-audit findings to reproduce.
+
+## Independent code-level regression rerun — 29 December 2026
+
+AI-assisted rerun against files fetched from `feature/faq-tests`: all 27 existing logic tests passed in Node.js using a minimal DOM adapter for the test runner. Separately, executing the actual FAQ script with mock DOM controls confirmed:
+
+- Expand all → Activities: 2 visible and 2 open, Collapse all.
+- Activities → Membership: 2 visible and 2 open, Collapse all.
+- Search `free` under Membership: 1 visible result.
+- Simulated reload: search empty, Membership restored, 2 visible, 0 open, Expand all.
+
+These are actual code-level results, not personal browser interactions. The independent Chromium launch was unavailable, so full keyboard focus, browser resize-back, and personal end-to-end category/refresh action sequences remain unverified.
 
 ## Microsoft Edge — completed 29 December 2026
 
