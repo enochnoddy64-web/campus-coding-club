@@ -183,3 +183,42 @@ with sync_playwright() as p:
     browser.close()
 
 scratch.cleanup()
+
+
+# Regression tests for the two CSS fixes, with real browser screenshots.
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True)
+    for width in (375, 1366):
+        page = browser.new_page(viewport={"width": width, "height": 812})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(str(err)))
+        page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+        page.goto((root / "faq.html").as_uri())
+        search = page.locator("#faqSearch")
+        empty = page.locator("#noResults")
+        for length in (200, 5000):
+            search.fill("a" * length)
+            expect(empty).to_be_visible()
+            expect(page.locator("#toggleAll")).to_be_disabled()
+            assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), (width, length)
+            assert empty.evaluate("e => e.scrollWidth <= e.clientWidth"), (width, length)
+            if length == 200:
+                page.screenshot(path=out / f"bug-03-fixed-{width}px.png", full_page=True)
+        page.locator("#clearSearch").click()
+        expect(page.locator("#resultCount")).to_have_text("4 questions shown")
+        print(f"Bug 03 PASS: 200 and 5000 unbroken characters wrap at {width}px; Clear Search restores all four FAQs.")
+        page.locator(".home-link").click()
+        expect(page).to_have_url((root / "index.html").as_uri())
+        expect(page.locator("header")).to_have_css("background-color", "rgb(30, 58, 138)")
+        expect(page.locator("main section").first).to_have_css("background-color", "rgb(255, 255, 255)")
+        expect(page.locator(".button")).to_have_css("background-color", "rgb(37, 99, 235)")
+        assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), width
+        page.screenshot(path=out / f"bug-04-fixed-{width}px.png", full_page=True)
+        page.get_by_role("link", name="Meet the Team").click()
+        expect(page).to_have_url((root / "team.html").as_uri())
+        page.get_by_role("link", name="Back to Home").click()
+        expect(page).to_have_url((root / "index.html").as_uri())
+        assert not errors, errors
+        print(f"Bug 04 PASS: styled Home header, cards and button at {width}px; FAQ to Home to Team to Home navigation passed; zero browser errors.")
+        page.close()
+    browser.close()
