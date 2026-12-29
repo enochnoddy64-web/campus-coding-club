@@ -81,3 +81,15 @@ If no further issues are observed, list the exploration actions actually perform
 - Screenshot: [link-faq-back-home.webp](test-screenshots/link-faq-back-home.webp).
 - Status: Visual issue observed in the tester's local screenshots; styling fix not performed as this assignment is a testing exercise.
 
+
+
+## Final fix and retest update — 29 December 2026
+
+This update supersedes the earlier open/not-fixed statuses above. Both CSS fixes and the regression tests were committed to `feature/faq-tests` with AI assistance.
+
+- **Bug 03 — Fixed** in commit `680e6ae`: `overflow-wrap: anywhere` added for `#noResults`. Retested in Chromium at 375px and 1366px using both 200- and 5000-character unbroken queries. The message stayed within the box and viewport, Expand all was disabled, and Clear Search restored all four FAQs.
+- **Bug 04 — Fixed** in commit `684fc97`: restored the empty Home stylesheet with a responsive blue header, white section cards, accessible button and focus styles consistent with the club pages. Retested at 375px and 1366px: expected computed colors, no horizontal overflow, and FAQ → Home → Team → Home navigation passed.
+- **Bug 01:** historical report remains not reproduced; Escape and focus retention passed in the regression run. Original cause remains unknown.
+- **Bug 02:** original fix `a6b6b56` remains verified by navigation tests.
+
+Regression test commit: `d4e1b66`. [Successful GitHub Actions run #34](https://github.com/manohar-dev576/campus-coding-club/actions/runs/52581006422) includes real Chromium screenshot artifact `faq-browser-evidence` with `bug-03-fixed-375px.png`, `bug-03-fixed-1366px.png`, `bug-04-fixed-375px.png`, and `bug-04-fixed-1366px.png`. Evidence available until 12 January 2027. These are automated browser retests, not personal Windows manual screenshots.
