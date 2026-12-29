@@ -1,6 +1,6 @@
 # Bug reports — Campus Coding Club
 
-This report distinguishes the tester's earlier Chrome observation from new exploratory checks, which have not yet been performed. Do not count an untested scenario as a bug or a pass.
+This report distinguishes the tester's earlier Chrome observation from partially evidenced exploratory checks and pending scenarios. Do not count an untested scenario as a bug or a pass.
 
 ## Bug 01 — Escape does not clear FAQ search (reported)
 
@@ -17,13 +17,14 @@ This report distinguishes the tester's earlier Chrome observation from new explo
 - Status: Not reproduced on the 28 December Chrome retest. The supplied screenshot shows only `a` after the requested Escape-and-type sequence. The earlier failure is retained as a historical report; the cause remains unconfirmed.
 - Retest evidence: [test-09-escape-retest.webp](test-screenshots/test-09-escape-retest.webp).
 
-## Exploration log — awaiting personal observations
+## Exploration log — 29 December evidence and outstanding checks
 
 - Long search input: Pending
 - Special characters: Pending
 - 375px to desktop resize: Pending
-- Expand all then change category: Pending
-- Refresh with search entered: Pending
+- Expand all then change category: Partial — Edge screenshots show two expanded Membership FAQs and three expanded All-category FAQs with `club` search active and Collapse all shown. The exact All → Activities → Membership sequence is not confirmed.
+- Refresh with search entered: Partial — Edge Test 8 supports the final Activities selection and empty field, but a refresh from a nonempty search still needs confirmation.
+- Full 30-minute exploration session: Not verified.
 
 ## New bug report template
 

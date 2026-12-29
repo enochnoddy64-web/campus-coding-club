@@ -17,7 +17,7 @@
 | 7 | Closed one of the expanded FAQs | Button changes to Expand all | One question was open, one closed, and the button read Expand all | Pass | One Membership FAQ closed, button changed to Expand all; Pass | Pass |
 | 8 | Tested Activities category persistence on refresh | Activities remains selected; 2 questions | Activities selected with two questions shown; a still screenshot confirms the resulting state, not the refresh action itself | Pass | Activities retained after refresh; Pass | Pass |
 | 9 | Keyboard-only retest: refresh, Tab to search, type learn, press Escape, type a | Search clears and the next letter enters the same field | The 28 Dec screenshot supplied after the requested sequence shows only a, with 4 questions shown. Earlier failure did not recur. | Pass (retest; screenshot supports final state) | Pass | Not required |
-| 10 | Tab navigation and Enter activation | Every control has an outline; Enter expands and collapses FAQs | 28 Dec screenshots show blue outline on Collapse all with answers expanded, then Expand all with answers collapsed. Full Tab order and screenshot of focused Expand all remain to be confirmed. | Partial — toggle passed; full keyboard check pending | Toggle passed; pending full Tab order and focused Expand all evidence | Not required |
+| 10 | Tab navigation and Enter activation | Every control has an outline; Enter expands and collapses FAQs | 28 Dec Chrome screenshots show blue outline on Collapse all with answers expanded, then Expand all with answers collapsed. On 29 Dec, Edge screenshots also show blue outlines on Search FAQs and Clear Search, and expanded/collapsed states for all four FAQs. Full keyboard order and focused Expand all evidence remain unverified. | Partial — toggle passed; full keyboard check pending | Toggle passed; pending full Tab order and focused Expand all evidence | Not required |
 
 ## Summary
 
@@ -42,6 +42,15 @@
 - [Test 10 — collapsed state](test-screenshots/test-10-toggle-collapsed.png)
 
 The original user screenshots were converted from WebP to PNG without changing the displayed content. The Test 10 screenshots document the observed states but do not alone prove every keyboard action.
+
+### 29 December additional Edge evidence
+
+- [Search FAQs — visible blue focus outline](test-screenshots/test-10-edge-search-focus.webp)
+- [Clear Search — visible blue focus outline](test-screenshots/test-10-edge-clear-focus.webp)
+- [All four FAQs expanded](test-screenshots/test-10-edge-expanded.webp)
+- [All four FAQs collapsed](test-screenshots/test-10-edge-collapsed.webp)
+
+These screenshots confirm individual focus states and toggle outcomes, but do not establish the complete Tab order or whether every toggle was activated with Enter.
 
 ## Final checks before submission
 
@@ -87,10 +96,10 @@ Evidence: [Team page](test-screenshots/link-home-team.webp) and [FAQ Back to Hom
 | Long search | Paste a long paragraph, including a long unbroken word | Pending |
 | Special characters | Search for \x3c \x3e & " ' | Pending |
 | Responsive layout | Resize from 375px to full width; check for horizontal overflow or clipped controls | Pending |
-| Expand and change category | Expand all, switch from All to Activities and Membership, inspect open items and toggle label | Pending |
-| Refresh during search | Enter a keyword, refresh; check that search clears and selected category persists | Pending |
+| Expand and change category | Expand all, switch from All to Activities and Membership, inspect open items and toggle label | Partial — 29 Dec Edge screenshots show Membership with two expanded FAQs, then `club` with Membership (two open FAQs) and All (three open FAQs), with Collapse all displayed. The exact All → Activities → Membership sequence remains pending. |
+| Refresh during search | Enter a keyword, refresh; check that search clears and selected category persists | Partial — Edge Test 8 supports Activities persistence and an empty search in the resulting state; refresh with a nonempty query has not been independently confirmed. |
 
-See BUGS.md for the previously reported Escape issue and the bug report format. Exploration observations and Test 10 focus evidence must be completed by the tester before final submission.
+See BUGS.md for the previously reported Escape issue and the bug report format. Remaining exploration scenarios and the full Test 10 keyboard sequence must be completed by the tester before final submission. The 30-minute exploration duration is not verified.
 
 ## Additional AI-assisted source audit — 28 December 2026
 
