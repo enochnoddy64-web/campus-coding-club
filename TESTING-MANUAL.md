@@ -162,3 +162,20 @@ Local Windows Edge session; results are based on the tester's supplied screensho
 | 8 | Activities selected, empty search and two activity questions shown after the instructed refresh; image verifies final state | Pass |
 
 **8/8 passed in Microsoft Edge.** Screenshots were supplied in the testing chat; they document the visual outcomes, not a recording of every input action.
+
+
+## Final independent Chromium browser verification — 29 December 2026
+
+GitHub Actions run [#30 — FAQ browser evidence](https://github.com/manohar-dev576/campus-coding-club/actions/runs/52579667820) passed on commit `fe4f227`. The AI-assisted Playwright run executed a real headless Chromium browser; it was not Enoch’s personal manual session. The following results supersede the earlier pending *automated browser* checks above.
+
+| Scenario | Verified result | Status |
+|---|---|---|
+| Logic suite | 27/27 passed; deliberately incorrect expectation produced 26/27 in an isolated copy | Pass |
+| Keyboard | Tab visited all 10 controls in order; visible focus outlines on each; Enter expanded and collapsed all four FAQs | Pass |
+| Category switching | All → Activities → Membership; two visible open FAQs and Collapse all in each filtered category | Pass |
+| Refresh with search | Membership persisted, search cleared, two FAQs restored | Pass |
+| Responsive resize | After Clear Search, four FAQs and no horizontal overflow at 375px or 1366px | Pass |
+| Long unbroken search | 200-character token at 375px caused horizontal overflow | Fail — confirmed Bug 03, open |
+| Browser console | Zero console errors and uncaught JavaScript exceptions | Pass |
+
+The workflow uploaded `faq-browser-evidence`, including keyboard focus and resize screenshots; available from the run page until 12 January 2027. Personal manual checks not captured by earlier screenshots are still not independently verified as personal actions. No application CSS was changed, and the known overflow was recorded rather than hidden.
