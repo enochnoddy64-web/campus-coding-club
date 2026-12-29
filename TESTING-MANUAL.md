@@ -8,10 +8,10 @@
 
 | # | What I did | What I expected | What I saw | Pass/Fail | After new FAQ | Edge |
 |---|---|---|---|---|---|---|
-| 1 | Opened the FAQ page with All selected | 3 FAQs, "3 questions shown", Expand all | Three FAQs were visible with the expected count and button | Pass | 4 questions shown at 375px; Pass | Pending |
-| 2 | Typed JAVASCRIPT | Only "What can I learn?", "1 question shown" | The matching question and correct singular count were visible | Pass | 1 question shown; Pass | Pending |
-| 3 | Tested a spaces-only query | All 3 FAQs return | All 3 FAQs and "3 questions shown" were visible; the exact spaces are not distinguishable in a still screenshot | Pass | 4 questions shown after spaces-only search; Pass | Pending |
-| 4 | Selected Membership and searched xyz123 | No matching questions for "xyz123" in Membership; Expand all disabled | Correct message and greyed-out button were visible | Pass | Correct no-results message; Pass | Pending |
+| 1 | Opened the FAQ page with All selected | 3 FAQs, "3 questions shown", Expand all | Three FAQs were visible with the expected count and button | Pass | 4 questions shown at 375px; Pass | Pass |
+| 2 | Typed JAVASCRIPT | Only "What can I learn?", "1 question shown" | The matching question and correct singular count were visible | Pass | 1 question shown; Pass | Pass |
+| 3 | Tested a spaces-only query | All 3 FAQs return | All 3 FAQs and "3 questions shown" were visible; the exact spaces are not distinguishable in a still screenshot | Pass | 4 questions shown after spaces-only search; Pass | Pass |
+| 4 | Selected Membership and searched xyz123 | No matching questions for "xyz123" in Membership; Expand all disabled | Correct message and greyed-out button were visible | Pass | Correct no-results message; Pass | Pass |
 | 5 | Cleared the search with Membership selected | Empty search, Membership retained, 1 question shown | Empty field, Membership selected, and one FAQ visible | Pass | 2 Membership questions restored; Pass | Pending |
 | 6 | Selected All, searched club, and expanded all matching FAQs | All visible FAQs open; Collapse all button | Both matching FAQs were open, and the button read Collapse all | Pass | 3 matching FAQs expanded; Pass | Pending |
 | 7 | Closed one of the expanded FAQs | Button changes to Expand all | One question was open, one closed, and the button read Expand all | Pass | One Membership FAQ closed, button changed to Expand all; Pass | Pending |
@@ -24,7 +24,7 @@
 - Pass: 9 (Tests 1–9; Test 9 passed on retest)
 - Fail: 0 currently confirmed (earlier Test 9 failure did not recur on retest)
 - Pending: 1 (Test 10 — toggle passed; complete Tab order and focused Expand all screenshot pending).
-- Edge: 0/8 executed in the new session; 8 pending.
+- Edge: 4/8 passed (Tests 1–4, 28 December); Tests 5–8 pending. Test 3 screenshot shows all four results; the spaces themselves are not visible.
 - Console: no red FAQ errors visible in the supplied screenshots.
 
 ## Screenshots
@@ -45,7 +45,7 @@ The original user screenshots were converted from WebP to PNG without changing t
 
 ## Final checks before submission
 
-The Escape retest and toggle states have been supplied. Confirm the complete Tab order personally, noting every outlined control in sequence, and capture the blue outline on Expand all. Complete the pending Edge, link and exploratory checks before final submission.
+The Escape retest and toggle states have been supplied. Confirm the complete Tab order personally, noting every outlined control in sequence, and capture the blue outline on Expand all. Complete Edge Tests 5–8 and exploratory checks before final submission. The local navigation checks passed.
 
 ## Regression predictions
 
@@ -65,17 +65,20 @@ The Escape retest and toggle states have been supplied. Confirm the complete Tab
 The logic tests use fixed sample text and numeric inputs.
 Adding another FAQ does not change the logic functions.
 
-## Link checks — Part 2 (draft, browser observations pending)
+## Link checks — Part 2 (29 December 2026)
 
-Expected destinations were read from the current HTML on the branch; each link still needs to be clicked personally.
+Manual navigation on the tester's local Chrome server was performed with screenshot evidence supplied during the session.
 
 | Page | Link text | Expected destination | What actually happened |
 |---|---|---|---|
-| index.html | Meet the Team | team.html | Pending |
-| faq.html | Campus Coding Club | index.html | Pending |
-| faq.html | Back to Home | index.html | Pending |
+| index.html | Meet the Team | team.html | PASS — Team page opened |
+| faq.html | Campus Coding Club | index.html | PASS — Home page opened |
+| faq.html | Back to Home | index.html | PASS — Home page opened |
+| team.html | Back to Home | index.html | PASS — Home page opened |
 
-Also verify any links or buttons that appear in the tester's local version but are not present in the current branch HTML.
+All four observed navigation checks passed locally. Local `team.html` is present, although the GitHub branch still returns Not Found for that path. Home appeared unstyled on arrival. See BUGS.md.
+
+Evidence: [Team page](test-screenshots/link-home-team.webp) and [FAQ Back to Home result](test-screenshots/link-faq-back-home.webp).
 
 ## Part 2 — Exploration (30 minutes)
 
@@ -87,7 +90,7 @@ Also verify any links or buttons that appear in the tester's local version but a
 | Expand and change category | Expand all, switch from All to Activities and Membership, inspect open items and toggle label | Pending |
 | Refresh during search | Enter a keyword, refresh; check that search clears and selected category persists | Pending |
 
-See BUGS.md for the previously reported Escape issue and the bug report format. Edge results, link results, exploration observations, and Test 10 focus evidence must be completed by the tester before final submission.
+See BUGS.md for the previously reported Escape issue and the bug report format. The remaining Edge results, exploration observations, and Test 10 focus evidence must be completed by the tester before final submission.
 
 ## Additional AI-assisted source audit — 28 December 2026
 
@@ -113,4 +116,4 @@ Expected Tab sequence from source: Campus Coding Club → Search FAQs → Clear 
 | Invalid saved category | PASS — simulated reload falls back to All |
 | Layout at 375px and desktop widths | Pending — visual browser resizing is required |
 
-**6/6 additional code-level exploratory checks passed.** Actual Edge tests, link clicks, full keyboard focus verification and exploratory browser observations remain pending. See BUGS.md for the source-audit findings to reproduce.
+**6/6 additional code-level exploratory checks passed.** The 29 December manual navigation results above supersede local link-click uncertainty. Edge Tests 5–8, full keyboard focus verification and exploratory browser observations remain pending. See BUGS.md for the source-audit findings to reproduce.

@@ -49,7 +49,8 @@ If no further issues are observed, list the exploration actions actually perform
 - Actual source finding: The link targets `team.html`, but GitHub returned 404 Not Found for that path on this branch. Actual local browser behavior has not been observed; local files may differ.
 - Proposed severity: High if confirmed in the browser (navigation destination unavailable).
 - Screenshot: Pending personal reproduction; suggested filename `test-screenshots/bug-02-team-link.webp`.
-- Status: AI source audit finding; not counted as a personally observed bug.
+- Status: Not reproduced locally on 29 December. The tester opened the Team page successfully in Chrome. The branch still lacks `team.html`, so the local/GitHub discrepancy remains to be reconciled; this is not a confirmed local navigation bug.
+- Retest evidence: [link-home-team.webp](test-screenshots/link-home-team.webp).
 
 ### Candidate 03 — Long unbroken search text may overflow the no-results box
 
@@ -60,3 +61,16 @@ If no further issues are observed, list the exploration actions actually perform
 - Proposed severity: Low or Medium depending on observed impact; not assigned until reproduction.
 - Screenshot: Pending personal reproduction; suggested filename `test-screenshots/bug-03-long-search.webp`.
 - Status: Hypothesis only, not counted as a confirmed bug.
+
+## Bug 04 — Home page appears unstyled
+
+- Page and browser: `index.html`, Google Chrome on the tester's Windows laptop (29 December 2026).
+- Steps to reproduce:
+  1. Open the FAQ page.
+  2. Scroll to How to Join.
+  3. Click Back to Home.
+- Expected result: The Home page opens with its intended stylesheet and styled layout.
+- Actual result: The Home page opens, but displays default serif text, plain links, and no colored header or styled cards. The supplied screenshot documents the appearance. The branch's `home.css` file is empty, which supports the styling finding; the exact local stylesheet contents are not independently inspected.
+- Severity: Low (visual appearance; navigation still works).
+- Screenshot: [link-faq-back-home.webp](test-screenshots/link-faq-back-home.webp).
+- Status: Visual issue observed in the tester's local screenshots; styling fix not performed as this assignment is a testing exercise.
