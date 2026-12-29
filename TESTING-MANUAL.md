@@ -12,10 +12,10 @@
 | 2 | Typed JAVASCRIPT | Only "What can I learn?", "1 question shown" | The matching question and correct singular count were visible | Pass | 1 question shown; Pass | Pass |
 | 3 | Tested a spaces-only query | All 3 FAQs return | All 3 FAQs and "3 questions shown" were visible; the exact spaces are not distinguishable in a still screenshot | Pass | 4 questions shown after spaces-only search; Pass | Pass |
 | 4 | Selected Membership and searched xyz123 | No matching questions for "xyz123" in Membership; Expand all disabled | Correct message and greyed-out button were visible | Pass | Correct no-results message; Pass | Pass |
-| 5 | Cleared the search with Membership selected | Empty search, Membership retained, 1 question shown | Empty field, Membership selected, and one FAQ visible | Pass | 2 Membership questions restored; Pass | Pending |
-| 6 | Selected All, searched club, and expanded all matching FAQs | All visible FAQs open; Collapse all button | Both matching FAQs were open, and the button read Collapse all | Pass | 3 matching FAQs expanded; Pass | Pending |
-| 7 | Closed one of the expanded FAQs | Button changes to Expand all | One question was open, one closed, and the button read Expand all | Pass | One Membership FAQ closed, button changed to Expand all; Pass | Pending |
-| 8 | Tested Activities category persistence on refresh | Activities remains selected; 2 questions | Activities selected with two questions shown; a still screenshot confirms the resulting state, not the refresh action itself | Pass | Activities retained after refresh; Pass | Pending |
+| 5 | Cleared the search with Membership selected | Empty search, Membership retained, 1 question shown | Empty field, Membership selected, and one FAQ visible | Pass | 2 Membership questions restored; Pass | Pass |
+| 6 | Selected All, searched club, and expanded all matching FAQs | All visible FAQs open; Collapse all button | Both matching FAQs were open, and the button read Collapse all | Pass | 3 matching FAQs expanded; Pass | Pass |
+| 7 | Closed one of the expanded FAQs | Button changes to Expand all | One question was open, one closed, and the button read Expand all | Pass | One Membership FAQ closed, button changed to Expand all; Pass | Pass |
+| 8 | Tested Activities category persistence on refresh | Activities remains selected; 2 questions | Activities selected with two questions shown; a still screenshot confirms the resulting state, not the refresh action itself | Pass | Activities retained after refresh; Pass | Pass |
 | 9 | Keyboard-only retest: refresh, Tab to search, type learn, press Escape, type a | Search clears and the next letter enters the same field | The 28 Dec screenshot supplied after the requested sequence shows only a, with 4 questions shown. Earlier failure did not recur. | Pass (retest; screenshot supports final state) | Pass | Not required |
 | 10 | Tab navigation and Enter activation | Every control has an outline; Enter expands and collapses FAQs | 28 Dec screenshots show blue outline on Collapse all with answers expanded, then Expand all with answers collapsed. Full Tab order and screenshot of focused Expand all remain to be confirmed. | Partial — toggle passed; full keyboard check pending | Toggle passed; pending full Tab order and focused Expand all evidence | Not required |
 
@@ -24,7 +24,7 @@
 - Pass: 9 (Tests 1–9; Test 9 passed on retest)
 - Fail: 0 currently confirmed (earlier Test 9 failure did not recur on retest)
 - Pending: 1 (Test 10 — toggle passed; complete Tab order and focused Expand all screenshot pending).
-- Edge: 4/8 passed (Tests 1–4, 28 December); Tests 5–8 pending. Test 3 screenshot shows all four results; the spaces themselves are not visible.
+- Edge: 8/8 passed (Tests 1–4 on 28 December; Tests 5–8 on 29 December). Test 3 screenshot shows all four results; the spaces themselves are not visible. Test 8 screenshot supports the resulting Activities state; the refresh action itself is not visible in a still image.
 - Console: no red FAQ errors visible in the supplied screenshots.
 
 ## Screenshots
@@ -45,7 +45,7 @@ The original user screenshots were converted from WebP to PNG without changing t
 
 ## Final checks before submission
 
-The Escape retest and toggle states have been supplied. Confirm the complete Tab order personally, noting every outlined control in sequence, and capture the blue outline on Expand all. Complete Edge Tests 5–8 and exploratory checks before final submission. The local navigation checks passed.
+The Escape retest and toggle states have been supplied. Confirm the complete Tab order personally, noting every outlined control in sequence, and capture the blue outline on Expand all. Complete exploratory checks before final submission. Edge Tests 1–8 have passed. The local navigation checks passed.
 
 ## Regression predictions
 
@@ -90,7 +90,7 @@ Evidence: [Team page](test-screenshots/link-home-team.webp) and [FAQ Back to Hom
 | Expand and change category | Expand all, switch from All to Activities and Membership, inspect open items and toggle label | Pending |
 | Refresh during search | Enter a keyword, refresh; check that search clears and selected category persists | Pending |
 
-See BUGS.md for the previously reported Escape issue and the bug report format. The remaining Edge results, exploration observations, and Test 10 focus evidence must be completed by the tester before final submission.
+See BUGS.md for the previously reported Escape issue and the bug report format. Exploration observations and Test 10 focus evidence must be completed by the tester before final submission.
 
 ## Additional AI-assisted source audit — 28 December 2026
 
@@ -116,4 +116,21 @@ Expected Tab sequence from source: Campus Coding Club → Search FAQs → Clear 
 | Invalid saved category | PASS — simulated reload falls back to All |
 | Layout at 375px and desktop widths | Pending — visual browser resizing is required |
 
-**6/6 additional code-level exploratory checks passed.** The 29 December manual navigation results above supersede local link-click uncertainty. Edge Tests 5–8, full keyboard focus verification and exploratory browser observations remain pending. See BUGS.md for the source-audit findings to reproduce.
+**6/6 additional code-level exploratory checks passed.** The 29 December manual navigation results above supersede local link-click uncertainty. Full keyboard focus verification and exploratory browser observations remain pending. See BUGS.md for the source-audit findings to reproduce.
+
+## Microsoft Edge — completed 29 December 2026
+
+Local Windows Edge session; results are based on the tester's supplied screenshots after the instructed actions.
+
+| Test | Actual result | Status |
+|---|---|---|
+| 1 | All selected; 4 questions shown | Pass |
+| 2 | JAVASCRIPT; one matching question, What can I learn? | Pass |
+| 3 | Four questions returned after the instructed spaces-only search; exact spaces not visible in screenshot | Pass |
+| 4 | Membership and xyz123; no matches, disabled Expand all | Pass |
+| 5 | Empty field, Membership retained, two questions shown and visible search focus outline | Pass |
+| 6 | All selected, club searched, three questions expanded and Collapse all displayed | Pass |
+| 7 | One question closed, two stayed open and Expand all displayed | Pass |
+| 8 | Activities selected, empty search and two activity questions shown after the instructed refresh; image verifies final state | Pass |
+
+**8/8 passed in Microsoft Edge.** Screenshots were supplied in the testing chat; they document the visual outcomes, not a recording of every input action.
