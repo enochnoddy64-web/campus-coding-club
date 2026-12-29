@@ -196,3 +196,19 @@ The workflow uploaded `faq-browser-evidence`, including keyboard focus and resiz
 | Console | Zero console errors or uncaught JavaScript exceptions | Pass |
 
 Screenshot evidence: `faq-browser-evidence` artifact from the linked run, including the four post-fix mobile and desktop screenshots. The original screenshot evidence remains in `test-screenshots/`. Edge 8/8 manual-results record remains unchanged. Full keyboard and exploration checks were completed by automation; uncaptured personal Windows actions remain unverified.
+
+
+## Final personal manual keyboard retest — 29 December 2026
+
+Tester: Enoch Isreal, Windows Google Chrome, local `fresh-check/faq.html` after pulling `93ef98e`. The tester confirmed that Tab, Enter, and Esc all worked correctly during the guided manual retest. This update supersedes the earlier pending personal keyboard verification.
+
+| Test | Observed result | Status | Evidence |
+|---|---|---|---|
+| 10 — Tab navigation | Tester confirmed keyboard navigation; a blue focus outline is visible around the first FAQ question | Pass | [Question focus](test-screenshots/manual-keyboard-question-focus.webp) |
+| 10 — Enter to expand | All four answers expanded; button reads Collapse all | Pass | [Expanded](test-screenshots/manual-keyboard-expanded.webp) |
+| 10 — Enter to collapse | All four answers collapsed; button reads Expand all | Pass | [Collapsed](test-screenshots/manual-keyboard-collapsed.webp) |
+| 9 — Escape to clear search | Search field empty and visibly focused, four questions restored | Pass | [Escape and focus](test-screenshots/manual-keyboard-escape-focus.webp) |
+
+The tester confirmed the key actions in chat; still screenshots support the shown outcomes, not a recording of every keystroke or every focus stop. All ten focus stops were independently verified by Chromium automation in [GitHub Actions #34](https://github.com/manohar-dev576/campus-coding-club/actions/runs/52581006422). The remaining category-switch, refresh, and resize scenarios passed in automation; not all were recorded as personal manual sequences.
+
+Final status: manual keyboard retest passed; Chrome manual tests 1–10 passed (Test 9 on retest), Edge 1–8 passed, 27/27 logic tests passed, Bug 02/03/04 fixed and retested. Bug 01 is a historical report not reproduced on retest.
