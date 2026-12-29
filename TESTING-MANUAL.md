@@ -179,3 +179,20 @@ GitHub Actions run [#30 — FAQ browser evidence](https://github.com/manohar-dev
 | Browser console | Zero console errors and uncaught JavaScript exceptions | Pass |
 
 The workflow uploaded `faq-browser-evidence`, including keyboard focus and resize screenshots; available from the run page until 12 January 2027. Personal manual checks not captured by earlier screenshots are still not independently verified as personal actions. No application CSS was changed, and the known overflow was recorded rather than hidden.
+
+
+## Final post-fix regression — 29 December 2026 (latest results)
+
+[GitHub Actions #34](https://github.com/manohar-dev576/campus-coding-club/actions/runs/52581006422) passed on `d4e1b66` after the Bug 03 (`680e6ae`) and Bug 04 (`684fc97`) fixes. This latest AI-assisted Chromium run supersedes the earlier automated failure for long unbroken search.
+
+| Check | Actual result | Status |
+|---|---|---|
+| Logic tests | 27/27 passed | Pass |
+| Keyboard | All ten focusable controls visited in order, focus visible, Enter toggled all four questions | Pass |
+| Category / refresh | Category switching and refresh from a nonempty search passed | Pass |
+| Bug 03 | 200 and 5000 unbroken characters wrapped at 375px and 1366px; no page or box overflow; Clear Search restored four FAQs | Pass — fixed |
+| Bug 04 | Styled Home header, cards and button at 375px and 1366px; no horizontal overflow | Pass — fixed |
+| Navigation | FAQ → Home → Team → Home worked at both widths | Pass |
+| Console | Zero console errors or uncaught JavaScript exceptions | Pass |
+
+Screenshot evidence: `faq-browser-evidence` artifact from the linked run, including the four post-fix mobile and desktop screenshots. The original screenshot evidence remains in `test-screenshots/`. Edge 8/8 manual-results record remains unchanged. Full keyboard and exploration checks were completed by automation; uncaptured personal Windows actions remain unverified.
