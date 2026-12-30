@@ -212,3 +212,16 @@ Tester: Enoch Isreal, Windows Google Chrome, local `fresh-check/faq.html` after 
 The tester confirmed the key actions in chat; still screenshots support the shown outcomes, not a recording of every keystroke or every focus stop. All ten focus stops were independently verified by Chromium automation in [GitHub Actions #34](https://github.com/manohar-dev576/campus-coding-club/actions/runs/52581006422). The remaining category-switch, refresh, and resize scenarios passed in automation; not all were recorded as personal manual sequences.
 
 Final status: manual keyboard retest passed; Chrome manual tests 1–10 passed (Test 9 on retest), Edge 1–8 passed, 27/27 logic tests passed, Bug 02/03/04 fixed and retested. Bug 01 is a historical report not reproduced on retest.
+
+## Final personal manual verification - 30 December 2026
+
+| Test | Actual result | Status |
+|---|---|---|
+| Keyboard Tab order | All 10 focus stops verified | Pass |
+| Category switching | Activities and Membership displayed two expanded questions each | Pass |
+| Refresh during search | Search cleared and selected category persisted | Pass |
+| Responsive resize | Mobile to desktop layout worked without overflow | Pass |
+| Link navigation | FAQ to Home to Team to Home worked | Pass |
+
+The tester personally confirmed all the above results.
+All remaining personal manual checks are completed.
