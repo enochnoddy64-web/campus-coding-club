@@ -65,7 +65,7 @@ If no further issues are observed, list the exploration actions actually perform
 - Severity: Medium (mobile readability/layout is affected; clearing search restores the page).
 - Screenshot: [bug-03-long-search.webp](test-screenshots/bug-03-long-search.webp).
 - Recovery evidence: [explore-375px-cleared.webp](test-screenshots/explore-375px-cleared.webp).
-- Retested by Enoch in Chrome/Edge on 30 December: Pass. I checked the FAQ at 375px. The long search text wrapped inside the red box and I could read the whole message. [Chrome 375px](test-screenshots/bug-03-retest-375px.png). [Automated Edge check at 375px](test-screenshots/bug-03-edge-375px.png) with 200 unbroken letters.
+- Retested by Enoch in Chrome/Edge on 30 December: Pass. I checked the FAQ at 375px. The long search text wrapped inside the red box and I could read the whole message. [Chrome 375px](test-screenshots/bug-03-retest-375px.png). [Manual Edge retest at 375px](test-screenshots/bug-03-edge-375px.png) with a long string of letters. I saw that Expand all was disabled.
 - Status: Fixed.
 - Suggested technical fix (not applied): add `overflow-wrap: anywhere;` to the `#noResults` CSS rule and retest long text at mobile and desktop widths.
 
