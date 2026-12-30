@@ -19,8 +19,8 @@ Date: 30 December 2026
 
 ## Screenshots
 
-- [375px layout](team-375px.png)
-- [Full-width layout](team-full-width.png)
+- [375px layout](test-screenshots/team-375px.png)
+- [Full-width layout](test-screenshots/team-full-width.png)
 
 ## Conclusion
 

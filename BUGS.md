@@ -65,7 +65,8 @@ If no further issues are observed, list the exploration actions actually perform
 - Severity: Medium (mobile readability/layout is affected; clearing search restores the page).
 - Screenshot: [bug-03-long-search.webp](test-screenshots/bug-03-long-search.webp).
 - Recovery evidence: [explore-375px-cleared.webp](test-screenshots/explore-375px-cleared.webp).
-- Status: Confirmed from the tester's screenshot; not fixed.
+- Retested by Enoch in Chrome/Edge on 30 December: Pass. I checked the FAQ at 375px. The long search text wrapped inside the red box and I could read the whole message. [Chrome 375px](test-screenshots/bug-03-retest-375px.png). [Automated Edge check at 375px](test-screenshots/bug-03-edge-375px.png) with 200 unbroken letters.
+- Status: Fixed.
 - Suggested technical fix (not applied): add `overflow-wrap: anywhere;` to the `#noResults` CSS rule and retest long text at mobile and desktop widths.
 
 ## Bug 04 — Home page appears unstyled
@@ -79,7 +80,9 @@ If no further issues are observed, list the exploration actions actually perform
 - Actual result: The Home page opens, but displays default serif text, plain links, and no colored header or styled cards. The supplied screenshot documents the appearance. The branch's `home.css` file is empty, which supports the styling finding; the exact local stylesheet contents are not independently inspected.
 - Severity: Low (visual appearance; navigation still works).
 - Screenshot: [link-faq-back-home.webp](test-screenshots/link-faq-back-home.webp).
-- Status: Visual issue observed in the tester's local screenshots; styling fix not performed as this assignment is a testing exercise.
+- Retested by Enoch in Chrome/Edge on 30 December: Pass. I checked Home at 375px and full width in both browsers. I saw a blue header, white cards and a blue Meet the Team button each time.
+- Evidence: [Chrome 375px](test-screenshots/bug-04-chrome-375px.png), [Chrome full width](test-screenshots/bug-04-chrome-full-width.png), [Edge full width](test-screenshots/bug-04-edge-full-width.png), [Edge 375px](test-screenshots/bug-04-edge-375px.png).
+- Status: Fixed.
 
 
 

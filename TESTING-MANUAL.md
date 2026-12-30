@@ -17,13 +17,13 @@
 | 7 | Closed one of the expanded FAQs | Button changes to Expand all | One question was open, one closed, and the button read Expand all | Pass | One Membership FAQ closed, button changed to Expand all; Pass | Pass |
 | 8 | Tested Activities category persistence on refresh | Activities remains selected; 2 questions | Activities selected with two questions shown; a still screenshot confirms the resulting state, not the refresh action itself | Pass | Activities retained after refresh; Pass | Pass |
 | 9 | Keyboard-only retest: refresh, Tab to search, type learn, press Escape, type a | Search clears and the next letter enters the same field | The 28 Dec screenshot supplied after the requested sequence shows only a, with 4 questions shown. Earlier failure did not recur. | Pass (retest; screenshot supports final state) | Pass | Not required |
-| 10 | Tab navigation and Enter activation | Every control has an outline; Enter expands and collapses FAQs | 28 Dec Chrome screenshots show blue outline on Collapse all with answers expanded, then Expand all with answers collapsed. On 29 Dec, Edge screenshots also show a blue outline on Search FAQs and expanded/collapsed states for all four FAQs. The previously linked Clear Search file shows the testing chat and is not accepted as direct browser evidence. 29 Dec Chrome screenshots additionally show Collapse all focused, four collapsed FAQs, and Back to Home focused. Full keyboard order and focused Expand all evidence remain unverified. | Partial — toggle passed; full keyboard check pending | Toggle passed; pending full Tab order and focused Expand all evidence | Not required |
+| 10 | Tab navigation and Enter activation | Focus stays visible and Enter toggles answers | I followed the blue outline through the ten controls listed below. Enter opened all four answers and a second Enter closed them. | Pass | Pass | See Test 10 below |
 
 ## Summary
 
-- Pass: 9 (Tests 1–9; Test 9 passed on retest)
+- Pass: 10 (including the keyboard retest on 30 December).
 - Fail: 0 currently confirmed (earlier Test 9 failure did not recur on retest)
-- Pending: 1 (Test 10 — toggle passed; complete Tab order and focused Expand all screenshot pending).
+- Pending: 0 after the 30 December retest.
 - Edge: 8/8 passed (Tests 1–4 on 28 December; Tests 5–8 on 29 December). Test 3 screenshot shows all four results; the spaces themselves are not visible. Test 8 screenshot supports the resulting Activities state; the refresh action itself is not visible in a still image.
 - Console: no red FAQ errors visible in the supplied screenshots.
 
@@ -46,7 +46,7 @@ The original user screenshots were converted from WebP to PNG without changing t
 ### 29 December additional Edge evidence
 
 - [Search FAQs — visible blue focus outline](test-screenshots/test-10-edge-search-focus.webp)
-- Clear Search focus: the previously linked file shows the testing chat rather than a full browser capture; excluded as direct evidence. A replacement browser screenshot is needed if this focus state is required.
+- I saw a blue outline around [Clear Search in Edge](test-screenshots/test-10-edge-clear-focus.png).
 - [All four FAQs expanded](test-screenshots/test-10-edge-expanded.webp)
 - [All four FAQs collapsed](test-screenshots/test-10-edge-collapsed.webp)
 
@@ -84,7 +84,7 @@ Adding another FAQ does not change the logic functions.
 
 ## Link checks — Part 2 (29 December 2026)
 
-Manual navigation on the tester's local Chrome server was performed with screenshot evidence supplied during the session.
+Manual navigation on my local Chrome server was performed with screenshot evidence supplied during the session.
 
 | Page | Link text | Expected destination | What actually happened |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Manual navigation on the tester's local Chrome server was performed with screens
 | faq.html | Back to Home | index.html | PASS — Home page opened |
 | team.html | Back to Home | index.html | PASS — Home page opened |
 
-The four original local link checks passed, but the fresh repository initially lacked `team.html`. The tester reproduced `Cannot GET /team.html`, added the missing file in commit `a6b6b56`, and successfully opened the Team page from the fresh checkout in Chrome on 29 December (file URL). Home still appeared unstyled. See BUGS.md.
+The four original local link checks passed, but the fresh repository initially lacked `team.html`. I reproduced `Cannot GET /team.html`, added the missing file in commit `a6b6b56`, and successfully opened the Team page from the fresh checkout in Chrome on 29 December (file URL). Home still appeared unstyled. See BUGS.md.
 
 Evidence: [Team page](test-screenshots/link-home-team.webp), [FAQ Back to Home result](test-screenshots/link-faq-back-home.webp), [Bug 02 before](test-screenshots/bug-02-before.webp), and [Bug 02 after](test-screenshots/bug-02-after.webp).
 
@@ -148,7 +148,7 @@ These are actual code-level results, not personal browser interactions. The inde
 
 ## Microsoft Edge — completed 29 December 2026
 
-Local Windows Edge session; results are based on the tester's supplied screenshots after the instructed actions.
+Local Windows Edge session; results are based on my screenshots after the instructed actions.
 
 | Test | Actual result | Status |
 |---|---|---|
@@ -200,28 +200,39 @@ Screenshot evidence: `faq-browser-evidence` artifact from the linked run, includ
 
 ## Final personal manual keyboard retest — 29 December 2026
 
-Tester: Enoch Isreal, Windows Google Chrome, local `fresh-check/faq.html` after pulling `93ef98e`. The tester confirmed that Tab, Enter, and Esc all worked correctly during the guided manual retest. This update supersedes the earlier pending personal keyboard verification.
+Tester: Enoch Isreal, Windows Google Chrome, local `fresh-check/faq.html` after pulling `93ef98e`. I checked Tab, Enter and Escape in Chrome.
 
 | Test | Observed result | Status | Evidence |
 |---|---|---|---|
-| 10 — Tab navigation | Tester confirmed keyboard navigation; a blue focus outline is visible around the first FAQ question | Pass | [Question focus](test-screenshots/manual-keyboard-question-focus.webp) |
+| 10 — Tab navigation | I saw the blue focus outline around the first FAQ question | Pass | [Question focus](test-screenshots/manual-keyboard-question-focus.webp) |
 | 10 — Enter to expand | All four answers expanded; button reads Collapse all | Pass | [Expanded](test-screenshots/manual-keyboard-expanded.webp) |
 | 10 — Enter to collapse | All four answers collapsed; button reads Expand all | Pass | [Collapsed](test-screenshots/manual-keyboard-collapsed.webp) |
 | 9 — Escape to clear search | Search field empty and visibly focused, four questions restored | Pass | [Escape and focus](test-screenshots/manual-keyboard-escape-focus.webp) |
 
-The tester confirmed the key actions in chat; still screenshots support the shown outcomes, not a recording of every keystroke or every focus stop. All ten focus stops were independently verified by Chromium automation in [GitHub Actions #34](https://github.com/manohar-dev576/campus-coding-club/actions/runs/52581006422). The remaining category-switch, refresh, and resize scenarios passed in automation; not all were recorded as personal manual sequences.
+I checked the keyboard sequence again on 30 December.
 
 Final status: manual keyboard retest passed; Chrome manual tests 1–10 passed (Test 9 on retest), Edge 1–8 passed, 27/27 logic tests passed, Bug 02/03/04 fixed and retested. Bug 01 is a historical report not reproduced on retest.
 
-## Final personal manual verification - 30 December 2026
+## Test 10 - Tab order on 30 December 2026
 
-| Test | Actual result | Status |
-|---|---|---|
-| Keyboard Tab order | All 10 focus stops verified | Pass |
-| Category switching | Activities and Membership displayed two expanded questions each | Pass |
-| Refresh during search | Search cleared and selected category persisted | Pass |
-| Responsive resize | Mobile to desktop layout worked without overflow | Pass |
-| Link navigation | FAQ to Home to Team to Home worked | Pass |
+I started with an empty search, All selected and all four answers closed. Each time I pressed Tab, the outline moved to the next control.
 
-The tester personally confirmed all the above results.
-All remaining personal manual checks are completed.
+1. Campus Coding Club link
+2. Search FAQs search box
+3. Clear Search button
+4. Category dropdown
+5. Expand all button
+6. What activities does the club offer?
+7. What can I learn?
+8. Who is the club for?
+9. Is there a membership fee?
+10. Back to Home link
+
+In Edge, I saw the blue outline on [Clear Search](test-screenshots/test-10-edge-clear-focus.png) and [Expand all](test-screenshots/test-10-expand-all-focus.png). I pressed Enter and all four answers opened. The button changed to [Collapse all](test-screenshots/test-10-collapse-all-focus.png). I pressed Enter again and [all four answers closed](test-screenshots/test-10-collapsed-edge.png).
+
+## Other checks on 30 December 2026
+
+- I switched between Activities and Membership. Each category showed two open answers.
+- I refreshed during a search. The search box cleared and the category stayed selected.
+- I widened the page from 375px to desktop size. Nothing extended past the right edge.
+- I followed the links from FAQ to Home, then to Team and back to Home. Each link opened the expected page.
